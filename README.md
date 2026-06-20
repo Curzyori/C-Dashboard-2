@@ -1,110 +1,102 @@
-# 🖥️ C Dashboard 2
-### Nexus of Curzy Cloud Local System v1.0.0
-
-![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04%20LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-07405E?style=for-the-badge&logo=sqlite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-
-<!-- DASHBOARD PREVIEW -->
 <p align="center">
-  <img src="assets/dashboard.png" alt="C Dashboard UI Overview" width="100%" style="border-radius: 12px; border: 1px solid #2d3748; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);">
+  <img src="assets/dashboard.png" alt="Header Banner" width="100%"/>
 </p>
 
+<h1 align="center">C Dashboard</h1>
+<p align="center">
+  <strong>Nexus of Curzy Cloud Local System command center</strong>
+</p>
 
+<div align="center">
 
-**C Dashboard** is a high-performance, real-time command center designed for "Strategic System Oversight." Optimized for Ubuntu 24.04 LTS, it bridges the gap between hardware abstraction and user interaction, providing an elite architect's view of your local environment.
+[![Stars](https://img.shields.io/github/stars/Curzyori/c-dashboard?style=for-the-badge&color=blue)](https://github.com/Curzyori/c-dashboard/stargazers)
+[![Forks](https://img.shields.io/github/forks/Curzyori/c-dashboard?style=for-the-badge&color=blue)](https://github.com/Curzyori/c-dashboard/network/members)
+[![License](https://img.shields.io/badge/License-MIT-gold?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Linux-black?style=for-the-badge)](#)
 
----
+</div>
 
-## 🛰️ The Command Center (Core Features)
-
-### 📊 Real-time Vitals
-Monitor the heartbeat of your system with millisecond precision.
-- **CPU Load:** Per-core monitoring and average utilization.
-- **Memory Analytics:** Detailed Used vs. Free RAM tracking.
-- **Disk I/O:** Live throughput data for read/write operations.
-- **Power Intelligence:** Real-time battery status and power source detection, optimized for mobile workstations (ThinkPad series).
-
-### ⚡ Heavy Process Tracker
-Identify and neutralize resource bottlenecks.
-- Tracks the **Top 5 most intensive applications**.
-- Live PID, CPU%, and Memory% metrics.
-- **Insta-Kill Action:** Terminate unruly processes directly from the dashboard.
-
-### 📜 Historical Insight
-Don't just watch the present—audit the past.
-- **24-Hour Activity Log:** Automatically records system health into a local SQLite database.
-- **Usage Heat Map:** Visualize load patterns throughout the day.
-- **App Audit:** Review which applications dominated your resources over the last 24 hours.
-
-### 🛡️ Strategic Controls
-- **Power Commands:** Hardwired actions for **Shutdown**, **Reboot**, and **Sleep**.
-- **Safe Mode Toggle:** Intelligence-driven polling. Reduces system overhead when running on battery to extend operational longevity.
+<p align="center">
+  <a href="#-why-c-dashboard">Why This</a> ·
+  <a href="#-key-features">Features</a> ·
+  <a href="#%EF%B8%8F-architecture">Architecture</a> ·
+  <a href="#-quick-start">Quick Start</a> ·
+  <a href="#-security--power">Security & Power</a>
+</p>
 
 ---
 
-## 🏗️ Technical Architecture
+## 🕒 Why C Dashboard?
 
-C Dashboard follows a decoupled, modular architecture designed for low latency and high reliability.
+A high-performance, real-time command center designed for Strategic System Oversight. Optimized for Ubuntu 24.04 LTS, it bridges the gap between hardware abstraction and user interaction.
 
-- **Backend (The Core):** A Node.js Express server utilizing the `systeminformation` library for high-accuracy Linux kernel metrics. Data is piped through **WebSockets (Socket.io)** to ensure the UI stays synchronized without page refreshes.
-- **Frontend (The UI):** A modern React application scaffolded with **Vite** for blistering speed. Styled with a "Dark Mode Elite" aesthetic using **Tailwind CSS v4** and fluidly animated via **Framer Motion**.
-- **Database (The Archive):** Lightweight **SQLite3** instance for persistent historical logging without the overhead of a full RDBMS.
+|                               |                                                              |
+| ----------------------------- | ------------------------------------------------------------ |
+| 📊 **Real-time Vitals**        | Monitor CPU, RAM, Disk IO, and Battery charging status in real-time. |
+| ⚡ **Heavy Process Tracker**   | Live top 5 intensive processes with absolute Insta-Kill action (PID-based). |
+| 📜 **Historical Logs**        | 24-Hour activity logs and average system load saved in SQLite. |
 
 ---
 
-## 🛠️ Installation & Setup
+## 🎯 Key Features
 
-> **Note:** Optimized and tested for **Ubuntu 24.04 LTS**.
+### Functionality / Command Controls
 
-### Prerequisites
-- Node.js (v18+)
-- npm or yarn
+| Feature | Status | Description |
+| :--- | :---: | :--- |
+| **Real-time Polling** | ✅ | Fetch CPU per-core loads, RAM capacity, and active battery states. |
+| **Process Kill Engine** | ✅ | Dispatches hard linux exit processes (`kill -9 {pid}`) directly. |
+| **Power Management** | ✅ | Control system states: Shutdown, Reboot, and Suspend commands. |
+| **Safe Mode Toggle** | ✅ | Dynamically reduces metric query loops from 2s to 5s on low battery. |
 
-### 1. Clone the Nexus
-```bash
-git clone https://github.com/Curzyori/C-Dashboard-2.git
-cd C-Dashboard-2
+### Technical Capabilities
+
+| Capability | Status | Description |
+| :--- | :---: | :--- |
+| **WebSocket Stream** | ✅ | Native `socket.io` channel keeping updates instant & server load light. |
+| **Historical Archive** | ✅ | Persistent database tracking system logs using local SQLite3. |
+| **Gothic Dark UI** | ✅ | Beautifully styled dashboard using Tailwind CSS v4 and Framer Motion. |
+
+---
+
+## 🏗️ Architecture
+
+```text
+c-dashboard/
+├── backend/
+│   ├── database.js        # SQLite Schema declarations and connection instance
+│   ├── server.js          # Express server with Socket.io streaming & REST routes
+│   └── system_monitor.db  # Local SQLite database
+└── frontend/
+    ├── src/               # React SPA modules
+    └── vite.config.js     # Fast Vite build configuration
 ```
 
-### 2. Initialize Backend
+---
+
+## 🚀 Quick Start
+
+### Installation & Setup
+
 ```bash
+# Clone the repository
+git clone https://github.com/Curzyori/c-dashboard.git
+cd c-dashboard
+
+# Start the Core Backend service
 cd backend
 npm install
 npm start
-```
 
-### 3. Initialize Frontend
-Open a new terminal:
-```bash
-cd frontend
+# In a new terminal, launch the Frontend client
+cd ../frontend
 npm install
 npm run dev
 ```
 
-### 4. Access the Dashboard
-Navigate to `http://localhost:3000` in your browser.
-
 ---
 
-## 🗺️ Future Roadmap
+## 📄 License
+This project is released under the **MIT License** — free for educational, personal, and research purposes.
 
-- [ ] **Curzy Cloud Integration:** Monitor remote VPS instances directly from the local C Dashboard.
-- [ ] **Custom Alerts:** Telegram/Discord notifications for critical CPU temperatures or low disk space.
-- [ ] **Network Deep-Dive:** Real-time packet monitoring and bandwidth allocation per process.
-- [ ] **Theme Personalization:** Dynamic accent colors based on system load (Blue -> Red).
-
----
-
-## 👨‍💻 Mentor's Note
-
-Building a dashboard is easy. Building a **system** is where the real skill lies. C Dashboard isn't just about pretty graphs; it's about having absolute authority over your hardware. Respect the metrics, monitor the logs, and keep your system lean.
-
-*Stay Strategic.*
-
----
-
-**Developed for the Curzy Cloud Ecosystem by Curzyori.**  
-*© 2026 C Dashboard Project | Version 1.0.0*
+<sub>Built with passion as the 2nd Project of the 50 Projects Challenge by **@curzyori**</sub>
